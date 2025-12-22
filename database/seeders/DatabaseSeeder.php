@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\Purchase;
 use App\Models\User;
+use App\Models\Vendor;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,6 +23,17 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
+            'password' => Hash::make('testuser'),
         ]);
+
+        Purchase::create([
+            'name' => 'Test Purchase',
+        ]);
+
+        Vendor::create([
+            'name' => 'Best Vendor',
+        ]);
+
+
     }
 }
