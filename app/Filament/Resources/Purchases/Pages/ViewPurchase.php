@@ -21,11 +21,17 @@ class ViewPurchase extends ViewRecord
             Action::make('add_quote_action')
                 ->modal()
                 ->model(Quote::class)
-                ->schema(QuoteForm::formComponents()),
+                ->schema(QuoteForm::formComponents())
+                ->action(function ($data, $record) {
+                    $record->quotes()->create($data);
+                }),
             CreateAction::make('add_quote_create_action')
                 ->modal()
                 ->model(Quote::class)
                 ->schema(QuoteForm::formComponents())
+                ->action(function ($data, $record) {
+                    $record->quotes()->create($data);
+                })
         ];
     }
 }
