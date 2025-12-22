@@ -22,6 +22,7 @@ class QuoteForm
                 ->required(),
             Select::make('purchase_id')
                 ->relationship('purchase', 'name')
+                ->hiddenOn(ViewPurchase::class)
                 ->required(),
             Select::make('vendor_id')
                 ->relationship('vendor', 'name')
