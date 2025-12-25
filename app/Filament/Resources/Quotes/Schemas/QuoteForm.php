@@ -20,12 +20,9 @@ class QuoteForm
         return [
             TextInput::make('name')
                 ->required(),
-            Select::make('purchase_id')
-                ->relationship('purchase', 'name')
-                ->hiddenOn(ViewPurchase::class)
-                ->required(),
             Select::make('vendor_id')
-                ->relationship('vendor', 'name')
+                ->label('Vendor') // filament automatically picks up quotes as label - another bug?
+                ->relationship('quotes.vendor', 'name')
                 ->required(),
         ];
 
