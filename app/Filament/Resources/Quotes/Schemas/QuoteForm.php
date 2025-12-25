@@ -20,11 +20,14 @@ class QuoteForm
         return [
             TextInput::make('name')
                 ->required(),
+//            Select::make('purchase_id') //gives error, no purchase relation on purchase model
+//                ->relationship('purchase', 'name')
+//                ->hiddenOn(ViewPurchase::class)
+//                ->required(),
             Select::make('vendor_id')
                 ->label('Vendor') // filament automatically picks up quotes as label - another bug?
                 ->relationship('quotes.vendor', 'name')
                 ->required(),
         ];
-
     }
 }
